@@ -1,0 +1,610 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Tablets horizontales y laptops pequeñas */
+@media (max-width: 992px) {
+    .container { margin: 12px; }
+    .title-box h1 { font-size: 1.9rem; }
+    th, td { padding: 10px 8px; }
+    .totals-box { width: 100%; }
+}
+
+/* Móviles */
+@media (max-width: 576px) {
+    .header-top { grid-template-columns: 1fr; }
+    .brand-box { padding: 14px; }
+    .brand-logo { width: 56px; height: 56px; }
+    .brand-text h2 { font-size: 1.3em; }
+    .title-box { padding: 14px; }
+    .title-box h1 { font-size: 1.6rem; }
+
+    .company-customer { grid-template-columns: 1fr; gap: 14px; }
+    .client-box .grid { grid-template-columns: 1fr; }
+    .client-box .item { grid-template-columns: 1fr; }
+    .client-box .item label { margin-bottom: 4px; }
+
+    .product-form { padding: 16px; }
+    .form-row { flex-direction: column; align-items: stretch; }
+    .product-input, .product-select { min-width: 100%; }
+
+    .products-table { border-radius: 6px; overflow-x: auto; }
+    table { min-width: 560px; }
+    th { font-size: 0.85em; }
+    td { font-size: 0.95em; }
+
+    .totals-grid { justify-content: stretch; }
+    .totals-box { width: 100%; padding: 14px; }
+    .total-row { font-size: 1em; }
+
+    .actions { padding: 16px; flex-direction: column; }
+    .action-btn { width: 100%; max-width: none; }
+
+    .logo-preview { max-width: 160px; }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 400px) {
+    .title-box h1 { font-size: 1.35rem; }
+    .brand-text h2 { font-size: 1.15em; }
+    th, td { padding: 8px 6px; }
+    .pct { width: 54px; }
+}
+
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    background: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="%23ffb3d9" stroke="%23ff80bf" stroke-width="8"/><circle cx="100" cy="100" r="87" fill="none" stroke="%23ff80bf" stroke-width="2" stroke-dasharray="3,3"/><circle cx="100" cy="100" r="80" fill="%23fff0f5"/><ellipse cx="100" cy="130" rx="35" ry="8" fill="%23f0f0f0"/><rect x="65" y="110" width="70" height="20" fill="white" rx="2"/><rect x="70" y="100" width="60" height="15" fill="white" rx="2"/><rect x="75" y="90" width="50" height="15" fill="white" rx="2"/><rect x="80" y="80" width="40" height="15" fill="white" rx="2"/><path d="M75 100 Q70 105 75 110 Q80 115 75 120" fill="white" stroke="white" stroke-width="1"/><path d="M100 100 Q95 105 100 110 Q105 115 100 120" fill="white" stroke="white" stroke-width="1"/><path d="M125 100 Q120 105 125 110 Q130 115 125 120" fill="white" stroke="white" stroke-width="1"/><circle cx="100" cy="75" r="8" fill="white"/><circle cx="100" cy="70" r="6" fill="white"/><circle cx="100" cy="65" r="4" fill="white"/><circle cx="85" cy="80" r="3" fill="%23e6b3ff"/><circle cx="115" cy="80" r="3" fill="%23b3d9ff"/><circle cx="90" cy="85" r="2" fill="%23b3ffb3"/><circle cx="110" cy="85" r="2" fill="%23ffb3d9"/><circle cx="75" cy="85" r="2" fill="%23ff6b6b"/><circle cx="125" cy="85" r="2" fill="%23ff6b6b"/><circle cx="80" cy="90" r="1.5" fill="%23ffa500"/><circle cx="120" cy="90" r="1.5" fill="%23ffa500"/><rect x="95" y="60" width="2" height="15" fill="%238b4513" rx="1"/><rect x="103" y="60" width="2" height="15" fill="%238b4513" rx="1"/><circle cx="130" cy="70" r="6" fill="%23ffb3d9"/><circle cx="135" cy="65" r="4" fill="%23ffb3d9"/><circle cx="125" cy="65" r="4" fill="%23ffb3d9"/><text x="100" y="150" text-anchor="middle" font-family="cursive" font-size="16" font-weight="bold" fill="%23333">D\' Sari</text><text x="100" y="165" text-anchor="middle" font-family="Arial" font-size="8" fill="%23ff80bf">Repostería - Hecho con amor</text><text x="100" y="175" text-anchor="middle" font-family="Arial" font-size="8" fill="%23ff80bf">983042028</text></svg>');
+    background-size: 400px 400px;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.03;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.header {
+    background: #f2f6fb;
+    color: #2c3e50;
+    padding: 0;
+    border-bottom: 3px solid #c9d9ee;
+}
+
+.header-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.brand-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    background: #e6f0fb;
+}
+
+.brand-logo {
+    width: 70px;
+    height: 70px;
+    background: #cfe2f3;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.brand-text h2 { margin: 0; font-size: 1.6em; }
+.brand-text p { margin: 2px 0; color: #566573; }
+
+.title-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+}
+
+.title-box h1 {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+.meta { display: flex; gap: 18px; }
+.meta-item { text-align: center; }
+.meta-item span { display: block; font-size: 12px; color: #6c7a89; }
+.meta-item strong { font-size: 18px; }
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    flex-shrink: 0;
+}
+
+.business-name h2 {
+    margin: 0;
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #ffb3d9;
+}
+
+.business-name p {
+    margin: 2px 0;
+    font-size: 0.9em;
+    color: #ecf0f1;
+}
+
+.header-title {
+    text-align: center;
+    flex: 1;
+}
+
+.header h1 {
+    font-size: 2.2em;
+    margin-bottom: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.business-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.business-info p {
+    font-size: 1.1em;
+    background: rgba(255,255,255,0.15);
+    padding: 12px 20px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-weight: 500;
+}
+
+/* Secciones */
+.customer-section, .logo-section, .products-section, .totals-section, .company-customer {
+    padding: 30px;
+    border-bottom: 1px solid #e0e0e0;
+    background: white;
+}
+
+.customer-section h3, .logo-section h3, .products-section h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+    font-weight: 600;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+/* Empresa y Cliente */
+.company-customer { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+.company-box { background: #f3f7fb; border: 1px solid #e0e0e0; border-radius: 6px; padding: 16px; }
+.company-box .line { display: flex; gap: 12px; margin-bottom: 8px; }
+.company-box .line label { color: #6c7a89; min-width: 160px; }
+.company-box .line span { flex: 1; border-bottom: 1px solid #c9d9ee; }
+
+.client-box { background: #eef5ff; border: 1px solid #dbe8fb; border-radius: 6px; padding: 12px; }
+.client-box .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; }
+.client-box .item { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 8px; }
+.client-box .item.full { grid-column: 1 / -1; }
+.client-box label { color: #2c3e50; font-weight: 600; }
+.client-box input.flat { border: none; border-bottom: 1px solid #aac3e6; padding: 6px 4px; background: transparent; }
+.client-box input.flat:focus { outline: none; border-color: #3498db; }
+
+/* Sección del logo */
+.logo-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-input {
+    display: none;
+}
+
+.logo-label {
+    background: #3498db;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    border: none;
+}
+
+.logo-label:hover {
+    background: #2980b9;
+}
+
+.logo-preview {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #bdc3c7;
+    border-radius: 8px;
+    background: #f8f9fa;
+    width: 100%;
+    max-width: 200px;
+}
+
+.logo-preview p {
+    color: #7f8c8d;
+    margin: 0;
+    text-align: center;
+}
+
+/* Inputs del cliente */
+.customer-inputs {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.customer-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    background: white;
+}
+
+.customer-input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* Formulario de productos */
+.product-form {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    border: 1px solid #e0e0e0;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.product-input, .product-select {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 15px;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    background: white;
+    color: #333;
+}
+
+.product-input::placeholder {
+    color: #7f8c8d;
+}
+
+.product-input:focus, .product-select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.add-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 120px;
+}
+
+.add-btn:hover {
+    background: #2980b9;
+}
+
+.add-btn:active {
+    background: #21618c;
+}
+
+/* Tabla de productos */
+.products-table {
+    overflow-x: auto;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #e6eef8;
+    color: #2c3e50;
+    padding: 12px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #ecf0f1;
+    vertical-align: middle;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tr:hover {
+    background-color: #e8f4f8;
+}
+
+.remove-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: background-color 0.3s ease;
+}
+
+.remove-btn:hover {
+    background: #c0392b;
+}
+
+/* Totales */
+.totals-grid { display: flex; justify-content: flex-end; }
+.totals-box {
+    width: 360px;
+    background: #f8fbff;
+    padding: 16px;
+    border-radius: 6px;
+    border: 1px solid #dbe8fb;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 1.1em;
+    border-bottom: 1px solid #bdc3c7;
+}
+
+.total-row:last-child {
+    border-bottom: none;
+}
+
+.total-final {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 2px solid #3498db;
+}
+
+.pct { width: 60px; text-align: right; padding: 4px 6px; border: 1px solid #c9d9ee; border-radius: 4px; background: #fff; }
+
+/* Botones de acción */
+.actions {
+    padding: 25px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 140px;
+}
+
+.print-btn {
+    background: #27ae60;
+    color: white;
+}
+
+.download-btn {
+    background: #8e44ad;
+    color: white;
+}
+
+.new-btn {
+    background: #e67e22;
+    color: white;
+}
+
+.save-btn {
+    background: #f39c12;
+    color: white;
+}
+
+.action-btn:hover {
+    opacity: 0.9;
+}
+
+.action-btn:active {
+    opacity: 0.8;
+}
+
+/* Efectos sutiles */
+.products-table tr {
+    transition: background-color 0.2s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+    }
+    
+    .header-top { grid-template-columns: 1fr; }
+    .title-box { padding: 16px; }
+    
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .logo-section {
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+    
+    .business-name h2 {
+        font-size: 1.5em;
+    }
+    
+    .header h1 {
+        font-size: 1.8em;
+    }
+    
+    .business-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .customer-section, .products-section, .totals-section, .company-customer {
+        padding: 20px;
+    }
+
+    .company-customer { grid-template-columns: 1fr; }
+    .client-box .grid { grid-template-columns: 1fr; }
+
+    .form-row { flex-direction: column; }
+    .product-input, .product-select, .customer-input { min-width: 100%; }
+    
+    .actions { flex-direction: column; align-items: center; }
+    .action-btn { width: 100%; max-width: 300px; }
+}
+
+/* Logo de fondo en la parte inferior */
+.container::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 120px;
+    height: 120px;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="%23ffb3d9" stroke="%23ff80bf" stroke-width="8"/><circle cx="100" cy="100" r="87" fill="none" stroke="%23ff80bf" stroke-width="2" stroke-dasharray="3,3"/><circle cx="100" cy="100" r="80" fill="%23fff0f5"/><ellipse cx="100" cy="130" rx="35" ry="8" fill="%23f0f0f0"/><rect x="65" y="110" width="70" height="20" fill="white" rx="2"/><rect x="70" y="100" width="60" height="15" fill="white" rx="2"/><rect x="75" y="90" width="50" height="15" fill="white" rx="2"/><rect x="80" y="80" width="40" height="15" fill="white" rx="2"/><path d="M75 100 Q70 105 75 110 Q80 115 75 120" fill="white" stroke="white" stroke-width="1"/><path d="M100 100 Q95 105 100 110 Q105 115 100 120" fill="white" stroke="white" stroke-width="1"/><path d="M125 100 Q120 105 125 110 Q130 115 125 120" fill="white" stroke="white" stroke-width="1"/><circle cx="100" cy="75" r="8" fill="white"/><circle cx="100" cy="70" r="6" fill="white"/><circle cx="100" cy="65" r="4" fill="white"/><circle cx="85" cy="80" r="3" fill="%23e6b3ff"/><circle cx="115" cy="80" r="3" fill="%23b3d9ff"/><circle cx="90" cy="85" r="2" fill="%23b3ffb3"/><circle cx="110" cy="85" r="2" fill="%23ffb3d9"/><circle cx="75" cy="85" r="2" fill="%23ff6b6b"/><circle cx="125" cy="85" r="2" fill="%23ff6b6b"/><circle cx="80" cy="90" r="1.5" fill="%23ffa500"/><circle cx="120" cy="90" r="1.5" fill="%23ffa500"/><rect x="95" y="60" width="2" height="15" fill="%238b4513" rx="1"/><rect x="103" y="60" width="2" height="15" fill="%238b4513" rx="1"/><circle cx="130" cy="70" r="6" fill="%23ffb3d9"/><circle cx="135" cy="65" r="4" fill="%23ffb3d9"/><circle cx="125" cy="65" r="4" fill="%23ffb3d9"/><text x="100" y="150" text-anchor="middle" font-family="cursive" font-size="16" font-weight="bold" fill="%23333">D\' Sari</text><text x="100" y="165" text-anchor="middle" font-family="Arial" font-size="8" fill="%23ff80bf">Repostería</text><text x="100" y="175" text-anchor="middle" font-family="Arial" font-size="8" fill="%23ff80bf">983042028</text></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.08;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Estilos para impresión */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .container {
+        box-shadow: none;
+        max-width: none;
+        margin: 0;
+    }
+    
+    .actions {
+        display: none;
+    }
+    
+    .product-form {
+        display: none;
+    }
+    
+    .header {
+        background: #f2f6fb !important; /* igual que la UI */
+        color: #2c3e50 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .add-btn, .remove-btn {
+        display: none;
+    }
+    
+    table {
+        page-break-inside: avoid;
+    }
+    
+    .totals {
+        page-break-inside: avoid;
+    }
+    
+    .container::after {
+        display: none;
+    }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boleta de Venta - Sarai</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <div class="brand-box">
+                    <div class="brand-logo" id="brandLogoBox">
+                        <!-- Logo cargado se mostrará aquí -->
+                    </div>
+                    <div class="brand-text">
+                        <h2>D' Sari</h2>
+                        <p>Repostería - Hecho con amor</p>
+                        <p>Tel: 983042028</p>
+                    </div>
+                </div>
+                <div class="title-box">
+                    <h1>NOTA DE VENTA</h1>
+                    <div class="meta">
+                        <div class="meta-item">
+                            <span>Fecha Exp</span>
+                            <strong id="currentDate"></strong>
+                        </div>
+                        <div class="meta-item">
+                            <span>N°</span>
+                            <strong id="receiptNumber"></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="company-customer">
+            <div class="company-box">
+                <div class="line"><label>[Nombre Empresa]</label><span contenteditable="true" id="companyName"></span></div>
+                <div class="line"><label>[NIT Empresa]</label><span contenteditable="true" id="companyNit"></span></div>
+                <div class="line"><label>[Dirección Empresa]</label><span contenteditable="true" id="companyAddress"></span></div>
+                <div class="line"><label>[Teléfono Empresa]</label><span contenteditable="true" id="companyPhone"></span></div>
+            </div>
+            <div class="client-box">
+                <div class="grid">
+                    <div class="item"><label>Cliente:</label><input id="customerName" class="flat" type="text" placeholder="Nombre del cliente"></div>
+                    <div class="item"><label>Teléfono:</label><input id="customerPhone" class="flat" type="text" placeholder="Teléfono"></div>
+                    <div class="item"><label>C.C/NIT:</label><input id="customerId" class="flat" type="text" placeholder="Documento"></div>
+                    <div class="item"><label>Móvil:</label><input id="customerMobile" class="flat" type="text" placeholder="Móvil"></div>
+                    <div class="item"><label>E-mail:</label><input id="customerEmail" class="flat" type="email" placeholder="Correo"></div>
+                    <div class="item"><label>Ciudad:</label><input id="customerCity" class="flat" type="text" placeholder="Ciudad"></div>
+                    <div class="item full"><label>Domicilio:</label><input id="customerAddress" class="flat" type="text" placeholder="Dirección"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="logo-section">
+            <h3>Logo del Negocio</h3>
+            <div class="logo-upload">
+                <input type="file" id="logoUpload" accept="image/*" class="logo-input">
+                <label for="logoUpload" class="logo-label">📷 Cargar Logo</label>
+                <div class="logo-preview" id="logoPreview">
+                    <p>No hay logo cargado</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="products-section">
+            <h3>Detalle de productos</h3>
+            <div class="product-form">
+                <div class="form-row">
+                    <input type="text" id="productName" placeholder="Descripción" class="product-input">
+                    <select id="productType" class="product-select">
+                        <option value="unit">Por Unidad</option>
+                        <option value="weight">A Granel (por peso)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="number" id="productQuantity" placeholder="Cantidad" class="product-input" min="0" step="0.01">
+                    <input type="number" id="productPrice" placeholder="Vr. unitario" class="product-input" min="0" step="0.01">
+                    <button type="button" id="addProduct" class="add-btn">Agregar</button>
+                </div>
+            </div>
+            <div class="products-table">
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>CANT.</th>
+                            <th>DESCRIPCIÓN</th>
+                            <th>VR. UNITARIO</th>
+                            <th>IMPORTE</th>
+                            <th>ACCIÓN</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Los productos se agregarán aquí dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="totals-section">
+            <div class="totals-grid">
+                <div class="totals-box">
+                    <div class="total-row"><span>SUBTOTAL</span><span id="subtotalAmount">S/. 0.00</span></div>
+                    <!-- DTO (descuento) eliminado -->
+                    <!-- IGV eliminado -->
+                    <div class="total-row total-final"><span>TOTAL</span><span id="total">S/. 0.00</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="printReceipt" class="action-btn print-btn">🖨️ Imprimir Boleta</button>
+            <button id="downloadReceipt" class="action-btn download-btn">📄 Descargar PDF</button>
+            <button id="newReceipt" class="action-btn new-btn">🆕 Nueva Boleta</button>
+            <button id="saveReceipt" class="action-btn save-btn">💾 Guardar</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+</html>
